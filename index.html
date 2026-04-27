@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中小学语文示范诵读库</title>
+    
+    <!-- SEO优化元数据 -->
+    <meta name="description" content="中小学语文示范诵读库提供高质量的语文课文朗读音频资源，涵盖小学至初中各年级课文，帮助学生提升语言表达能力和语文素养。">
+    <meta name="keywords" content="语文朗读,课文朗读,中小学语文,语文教学,课文音频,普通话朗读,语文学习,课文示范朗读,中央人民广播电台,语文教育资源">
+    <meta name="author" content="中小学语文示范诵读库">
+    
+    <!-- Open Graph元数据，用于社交媒体分享 -->
+    <meta property="og:title" content="中小学语文示范诵读库 - 优质课文朗读资源">
+    <meta property="og:description" content="提供高质量的语文课文朗读音频资源，涵盖小学至初中各年级课文，帮助学生提升语言表达能力和语文素养。">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://oliver1025.github.io/reading-resource">
+    <meta property="og:image" content="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>">
+    
+    <!-- Twitter Card元数据 -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="中小学语文示范诵读库 - 优质课文朗读资源">
+    <meta name="twitter:description" content="提供高质量的语文课文朗读音频资源，涵盖小学至初中各年级课文，帮助学生提升语言表达能力和语文素养。">
+    <meta name="twitter:image" content="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>">
+    
+    <!-- AEO优化 - 结构化数据 -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "EducationalOccupationalProgram",
+        "name": "中小学语文示范诵读库",
+        "description": "提供高质量的语文课文朗读音频资源，涵盖小学至初中各年级课文，帮助学生提升语言表达能力和语文素养。",
+        "audience": {
+            "@type": "Audience",
+            "audienceType": "中小学生、语文教师"
+        },
+        "educationalLevel": "小学, 初中",
+        "learningResourceType": "音频资源",
+        "teaches": "语文课文朗读",
+        "about": "语文教育",
+        "provider": {
+            "@type": "Organization",
+            "name": "中央人民广播电台"
+        }
+    }
+    </script>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>中小学语文示范诵读库</h1>
+        <p>优质的语文课文朗读资源</p>
+    </header>
+    <main>
+        <div class="container">
+            <div class="server-info">
+                <p><strong>使用说明:</strong> 您可以通过以下任一方式加载数据:</p>
+                <p>1. 使用 Python 启动本地服务器: <code>python server.py</code>，然后访问: <a href="http://localhost:8000" target="_blank">http://localhost:8000</a></p>
+                <p>2. 直接打开此HTML文件，系统将自动尝试加载数据</p>
+            </div>
+
+            <div class="file-upload" id="fileUploadSection" style="display: none;">
+                <h3>本地加载数据</h3>
+                <p>请选择[list.json](list.json)文件以加载数据</p>
+                <input type="file" id="jsonFile" accept=".json">
+                <button onclick="loadLocalJson()">加载数据</button>
+            </div>
+
+            <div class="stats">
+                共有 <span id="total-count">0</span> 个朗读资源
+            </div>
+
+            <div class="controls">
+                <div class="filter-group">
+                    <label for="grade-filter">年级</label>
+                    <select id="grade-filter">
+                        <option value="">全部年级</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="term-filter">学期</label>
+                    <select id="term-filter">
+                        <option value="">全部学期</option>
+                        <option value="1">第一学期</option>
+                        <option value="2">第二学期</option>
+                    </select>
+                </div>
+
+                <div class="filter-group search-box">
+                    <label for="search-input">搜索课文</label>
+                    <input type="text" id="search-input" placeholder="输入课文标题...">
+                </div>
+            </div>
+
+            <div class="audio-grid" id="audio-container">
+                <!-- 音频卡片将通过JavaScript动态生成 -->
+            </div>
+
+            <div class="pagination" id="pagination">
+                <!-- 分页控件将通过JavaScript动态生成 -->
+            </div>
+        </div>
+    </main>
+
+
+        <script src="script.js"></script>
+
+        <footer>
+            <div class="container">
+                <p>中小学语文示范诵读库</p>
+                <p>致力于为教师提供高质量的语文课文朗读资源</p>
+                <p>
+                    音频资源来源：<a href="https://edu.cnr.cn/eduzt/ywkwsfsd/" target="_blank">中央人民广播电台中小学语文示范诵读库</a>
+                </p>
+                <p>
+                    本项目基于 <a href="https://github.com/ZedeX/mandarin-reading-resource" target="_blank">ZedeX/mandarin-reading-resource</a> 改编，音频来源中央人民广播电台，如有侵权请联系删除。
+                </p>
+                <p>© 2026 Oliver1025 - 传承中华文化，提升语言素养</p>
+            </div>
+        </footer>
+    </body>
+</html>
